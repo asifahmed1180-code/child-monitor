@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIF AHMED CONTROL CENTER</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef2f7; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; width: 90%; max-width: 400px; padding: 30px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; border-top: 6px solid #1a73e8; }
+        h1 { color: #1a73e8; font-size: 26px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        .divider { height: 3px; width: 60px; background: #1a73e8; margin: 10px auto 25px; border-radius: 2px; }
+        
+        /* ইনপুট ডিজাইন */
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #ddd; border-radius: 12px; box-sizing: border-box; font-size: 16px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #1a73e8; box-shadow: 0 0 8px rgba(26,115,232,0.2); }
+
+        /* বাটন ও বক্স ডিজাইন */
+        .box { display: flex; align-items: center; justify-content: center; width: 100%; padding: 22px; margin: 15px 0; border-radius: 15px; color: white; text-decoration: none; font-weight: bold; font-size: 19px; border: none; cursor: pointer; transition: 0.3s; box-sizing: border-box; }
+        .box:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* রঙের ভিন্নতা */
+        .btn-login { background: #1a73e8; }
+        .live-box { background: #28a745; }    /* সবুজ */
+        .last-box { background: #ffc107; color: #000; } /* হলুদ */
+        .act-box { background: #d93025; }     /* লাল */
+
+        #main-panel { display: none; } /* শুরুতে প্যানেল লুকানো */
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="card">
+        <h1>ASIF AHMED</h1>
+        <div class="divider"></div>
+        <p style="color: #555; margin-bottom: 20px;">বাচ্চার প্যানেলে প্রবেশ করতে তথ্য দিন</p>
+        <input type="text" id="userInput" placeholder="ইমেইল অথবা নম্বর দিন" required>
+        <button onclick="login()" class="box btn-login">ভিতরে প্রবেশ করুন</button>
+    </div>
+
+    <div id="main-panel" class="card">
+        <h1>DASHBOARD</h1>
+        <div class="divider"></div>
+        <p style="font-weight: bold; color: #333; margin-bottom: 20px;">স্বাগতম আসিফ ভাই!</p>
+        
+        <a href="https://www.google.com/maps/search/?api=1&query=current+location" class="box live-box">
+            📡 LIVE LOCATION
+        </a>
+
+        <a href="https://www.google.com/maps/timeline" class="box last-box">
+            🕒 LAST LOCATION
+        </a>
+
+        <a href="#" class="box act-box" onclick="alert('বাচ্চার অ্যাক্টিভিটি ও ৩২টি সাইট চেক হচ্ছে...')">
+            🔍 ACTIVITIES
+        </a>
+
+        <div style="margin-top: 25px; font-size: 11px; color: #888;">
+            Parental Protection: ENABLED
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            var input = document.getElementById('userInput').value;
+
+            if(input !== "") {
+                // তথ্য দিলে লগইন পেজ হাইড হয়ে মেইন প্যানেল আসবে
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-panel').style.display = 'block';
+            } else {
+                alert("দয়া করে আপনার ইমেইল অথবা নম্বরটি লিখুন।");
+            }
+        }
+    </script>
+
+</body>
+</html>
